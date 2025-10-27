@@ -6,6 +6,10 @@ import smtplib, ssl
 import os
 import time
 
+"INSERT INTO events VALUES ('Tigers','Tiger City','2088.10.14')"
+"SELECT * FROM events WHERE date = '2088.10.15'"
+"DELETE FROM events WHERE band = 'Tigers'"
+
 URL = "https://programmer100.pythonanywhere.com/tours/"
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) '
@@ -33,6 +37,7 @@ def send_email(subject, message):
 
     receiver = "shorifhossain248@gmail.com"
     context = ssl.create_default_context()
+
 
     # --- Add Subject and From/To headers here ---
     email_message = f"Subject: {subject}\n"
@@ -69,3 +74,6 @@ if __name__ == "__main__":
                     message=f"Hey! A new event was found:\n\n{extracted}"
                 )
         time.sleep(2)
+
+
+
